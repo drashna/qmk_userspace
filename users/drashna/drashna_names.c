@@ -347,6 +347,7 @@ const char *get_haptic_drv2605l_effect_name(drv2605l_effect_t effect) {
         case DRV2605L_EFFECT_COUNT:
             return "Unknown";
     }
+
     return "Unknown";
 }
 #endif // HAPTIC_ENABLE && HAPTIC_DRV2605L
