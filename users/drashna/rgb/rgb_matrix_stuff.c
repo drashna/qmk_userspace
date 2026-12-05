@@ -326,19 +326,18 @@ const char *rgb_matrix_get_effect_name(void) {
 
 const char *rgb_matrix_name(uint8_t mode) {
     static char    buf[32]     = {0};
-    static uint8_t last_effect = 0;
+    static uint8_t last_effect = UINT8_MAX;
     if (last_effect != mode) {
         last_effect = mode;
         snprintf(buf, sizeof(buf), "%s", rgb_matrix_get_mode_name(mode));
-        for (uint8_t i = 1; i < sizeof(buf); ++i) {
-            if (buf[i] == 0)
-                break;
-            else if (buf[i] == '_')
-                buf[i] = ' ';
-            else if (buf[i - 1] == ' ')
-                buf[i] = toupper(buf[i]);
-            else if (buf[i - 1] != ' ')
-                buf[i] = tolower(buf[i]);
+        for (char *p = &buf[1]; *p; ++p) {
+            if (*p == '_') {
+                *p = ' ';
+            } else if (p[-1] == ' ') {
+                *p = toupper((unsigned char)*p);
+            } else {
+                *p = tolower((unsigned char)*p);
+            }
         }
     }
     return buf;
