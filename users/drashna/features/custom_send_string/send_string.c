@@ -238,12 +238,12 @@ void send_char_with_delay(char ascii_code, uint8_t interval) {
 
     if (is_shifted) {
         register_code(KC_LEFT_SHIFT);
-        wait_ms(interval);
+        wait_ms(interval == 0 ? 1 : interval);
     }
 
     if (is_altgred) {
         register_code(KC_RIGHT_ALT);
-        wait_ms(interval);
+        wait_ms(interval == 0 ? 1 : interval);
     }
 
     tap_code_delay(keycode, interval);
