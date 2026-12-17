@@ -19,8 +19,8 @@ extern led_config_t g_led_config;
 static uint32_t hypno_timer;
 rgb_t           rgb_matrix_hsv_to_rgb(hsv_t hsv);
 
-void rgb_matrix_layer_helper(uint8_t hue, uint8_t sat, uint8_t val, uint8_t mode, uint8_t led_type, uint8_t led_min,
-                             uint8_t led_max) {
+void rgb_matrix_layer_helper(uint8_t hue, uint8_t sat, uint8_t val, uint8_t mode, uint8_t led_type, led_index_t led_min,
+                             led_index_t led_max) {
     hsv_t   hsv  = {hue, sat, val};
     rgb_t   rgb  = {0};
     uint8_t time = scale16by8(g_rgb_timer, qadd8(rgb_matrix_get_speed() / 4, 1));
