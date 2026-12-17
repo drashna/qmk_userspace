@@ -86,13 +86,6 @@ include $(USER_PATH)/display/display.mk
 include $(USER_PATH)/pointing/pointing.mk
 include $(USER_PATH)/split/split.mk
 
-# Raise the split transaction limit from 5 bits (32) to 7 bits (128), if not already done
-ifeq ($(strip $(SPLIT_KEYBOARD)), yes)
-    ifeq ($(PLATFORM_KEY),chibios)
-        SPLIT_TRANSACTION_ID_FILE := $(TOP_DIR)/quantum/split_common/transaction_id_define.h
-        _ := $(shell grep -q 'NUM_TOTAL_TRANSACTIONS <= (1 << 5)' "$(SPLIT_TRANSACTION_ID_FILE)" && sed -i 's/NUM_TOTAL_TRANSACTIONS <= (1 << 5)/NUM_TOTAL_TRANSACTIONS <= (1 << 7)/; s/only use 5 bits for transaction/only use 7 bits for transaction/' "$(SPLIT_TRANSACTION_ID_FILE)")
-    endif
-endif
 include $(USER_PATH)/rgb/rgb.mk
 include $(USER_PATH)/keyrecords/keyrecords.mk
 include $(USER_PATH)/features/common.mk
