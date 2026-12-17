@@ -710,7 +710,7 @@ menu_entry_t display_option_entries[] = {
     DISPLAY_MENU_ENTRY_CHILD("Inverted", "Inverted", display_inverted_oled),
     DISPLAY_MENU_ENTRY_CHILD("Brightness", "Brightness", oled_brightness),
     DISPLAY_MENU_ENTRY_CHILD("Screen Lock", "Lock", oled_lock),
-    DISPLAY_MENU_ENTRY_MULTI("Pet Animation", "Pet", oled_pets_entries, oled_pet_animation),
+    DISPLAY_MENU_ENTRY_MULTI("Pet Animation", "Pet", oled_pets_entries, NULL, oled_pet_animation),
 #endif // OLED_ENABLE && CUSTOM_OLED_DRIVER
 #if defined(QUANTUM_PAINTER_ENABLE) && defined(CUSTOM_QUANTUM_PAINTER_ENABLE)
 #    ifdef SPLIT_KEYBOARD
